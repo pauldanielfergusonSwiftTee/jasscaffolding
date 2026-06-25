@@ -37,14 +37,14 @@ export default function Header() {
         >
           <a href="/" className="flex items-center">
             <Image
-              src="/images/jas-logo.png"
+              src="/images/jas-logo-padded.png"
               alt="JAS Scaffolding"
               width={190}
               height={85}
               priority
-              className={`h-auto transition-all duration-300 ${
-                scrolled ? "w-32 md:w-36" : "w-36 md:w-44"
-              }`}
+             className={`h-auto transition-all duration-300 ${
+  scrolled ? "w-36 md:w-40" : "w-40 md:w-48"
+}`}
             />
           </a>
 
@@ -81,11 +81,11 @@ export default function Header() {
         <div className="fixed inset-0 z-[60] bg-[#0F1113] px-6 py-6 text-white lg:hidden">
           <div className="flex items-center justify-between">
             <Image
-              src="/images/jas-logo.png"
+              src="/images/jas-logo-padded.png"
               alt="JAS Scaffolding"
               width={170}
               height={80}
-              className="h-auto w-36"
+              className="h-auto w-40"
             />
 
             <button
