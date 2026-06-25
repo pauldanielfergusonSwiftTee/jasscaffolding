@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const links = [
     { label: "Services", href: "#services" },
@@ -13,18 +14,37 @@ export default function Header() {
     { label: "Contact", href: "#contact" },
   ];
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 30);
+    onScroll();
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <>
-      <header className="fixed left-0 top-0 z-50 w-full border-b border-white/10 bg-[#0F1113]/85 backdrop-blur-xl">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
+      <header
+        className={`fixed left-0 top-0 z-50 w-full border-b border-white/10 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#0F1113]/95 shadow-2xl backdrop-blur-xl"
+            : "bg-[#0F1113]/55 backdrop-blur-md"
+        }`}
+      >
+        <div
+          className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-300 lg:px-8 ${
+            scrolled ? "h-16" : "h-20"
+          }`}
+        >
           <a href="/" className="flex items-center">
             <Image
               src="/images/jas-logo.png"
               alt="JAS Scaffolding"
-              width={180}
-              height={80}
+              width={190}
+              height={85}
               priority
-              className="h-auto w-36 md:w-44"
+              className={`h-auto transition-all duration-300 ${
+                scrolled ? "w-32 md:w-36" : "w-36 md:w-44"
+              }`}
             />
           </a>
 
@@ -42,7 +62,7 @@ export default function Header() {
 
           <a
             href="tel:01704507272"
-            className="hidden rounded-full bg-[#5B9F2A] px-6 py-3 text-sm font-bold text-white shadow-lg transition duration-300 hover:-translate-y-0.5 hover:bg-[#6CBF33] sm:inline-flex"
+            className="hidden rounded-full bg-[#5B9F2A] px-6 py-3 text-sm font-black uppercase tracking-wide text-white shadow-lg shadow-[#5B9F2A]/20 transition hover:-translate-y-0.5 hover:bg-[#6CBF33] sm:inline-flex"
           >
             Call Now
           </a>
@@ -70,20 +90,20 @@ export default function Header() {
 
             <button
               onClick={() => setMenuOpen(false)}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-2xl"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-3xl"
               aria-label="Close menu"
             >
               ×
             </button>
           </div>
 
-          <nav className="mt-16 flex flex-col gap-8">
+          <nav className="mt-14 flex flex-col gap-7">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-white/10 pb-5 text-4xl font-black"
+                className="border-b border-white/10 pb-5 text-4xl font-black tracking-tight"
               >
                 {link.label}
               </a>
@@ -92,7 +112,7 @@ export default function Header() {
 
           <a
             href="tel:01704507272"
-            className="mt-12 flex w-full justify-center rounded-full bg-[#5B9F2A] px-6 py-4 text-sm font-black uppercase tracking-wide text-white"
+            className="mt-10 flex w-full justify-center rounded-full bg-[#5B9F2A] px-6 py-4 text-sm font-black uppercase tracking-wide text-white"
           >
             Call JAS Now
           </a>

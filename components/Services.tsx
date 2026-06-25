@@ -1,55 +1,61 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 const services = [
   {
-    title: "Commercial Scaffolding",
-    text: "Reliable scaffold solutions for commercial buildings, refurbishments, retail units and larger construction projects.",
+    title: "Commercial",
+    subtitle: "Scaffolding for active sites, refurbishments and commercial projects.",
     image: "/images/project-commercial.png",
   },
   {
-    title: "Domestic Scaffolding",
-    text: "Safe access for roof repairs, extensions, chimney work, rendering, painting and home improvement projects.",
+    title: "Domestic",
+    subtitle: "Safe access for roofing, extensions, repairs and home improvements.",
     image: "/images/project-domestic.png",
   },
   {
-    title: "Industrial Scaffolding",
-    text: "Robust scaffolding support for demanding sites, complex access requirements and industrial environments.",
+    title: "Industrial",
+    subtitle: "Robust scaffold solutions for demanding sites and complex access.",
     image: "/images/workman-scaffold.jpg",
   },
 ];
 
 export default function Services() {
   return (
-    <section id="services" className="bg-[#07110b] px-5 py-20 text-white">
+    <section id="services" className="bg-[#0F1113] px-5 py-14 text-white md:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <p className="text-sm font-black uppercase tracking-[0.35em] text-emerald-400">
-          What We Do
+        <p className="text-sm font-black uppercase tracking-[0.35em] text-[#5B9F2A]">
+          Services
         </p>
 
-        <div className="mt-4 max-w-3xl">
-          <h2 className="text-4xl font-black tracking-tight md:text-6xl">
-            Scaffolding for every type of project.
-          </h2>
-          <p className="mt-5 text-lg leading-8 text-zinc-300">
-            From private homes to commercial developments, JAS Scaffolding
-            provides safe, practical and reliable access solutions.
-          </p>
-        </div>
+        <h2 className="mt-4 max-w-4xl text-4xl font-black tracking-tight md:text-6xl">
+          Safe access solutions for every type of project.
+        </h2>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {services.map((service) => (
-            <article
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {services.map((service, index) => (
+            <motion.article
               key={service.title}
-              className="group overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03]"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ delay: index * 0.08, duration: 0.55 }}
+              className="group overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.03]"
             >
               <div
-                className="h-64 bg-cover bg-center transition duration-700 group-hover:scale-105"
+                className="h-52 bg-cover bg-center transition duration-700 group-hover:scale-105 md:h-72"
                 style={{ backgroundImage: `url('${service.image}')` }}
               />
 
-              <div className="p-7">
-                <h3 className="text-2xl font-black">{service.title}</h3>
-                <p className="mt-4 leading-7 text-zinc-300">{service.text}</p>
+              <div className="p-6 md:p-7">
+                <h3 className="text-3xl font-black tracking-tight md:text-4xl">
+                  {service.title}
+                </h3>
+                <p className="mt-4 leading-7 text-zinc-300">
+                  {service.subtitle}
+                </p>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       </div>
